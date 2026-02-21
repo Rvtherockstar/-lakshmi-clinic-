@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lakshmi Clinic - Book Appointment | Cuddalore</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            scroll-behavior: smooth;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('image/download.jpeg') center/cover;
+            opacity: 0.3;
+            animation: heroPulse 4s ease-in-out infinite;
+        }
+        @keyframes heroPulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.5; }
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease-out;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease-out 0.2s both;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        /* Back Button */
+        .back-btn {
+            background: linear-gradient(135deg, #ffd700, #ffed4a);
+            color: #2a5298;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 10px 30px rgba(255,215,0,0.4);
+            position: relative;
+            z-index: 3;
+        }
+        .back-btn:hover {
+            transform: scale(1.05) translateY(-2px);
+            box-shadow: 0 15px 40px rgba(255,215,0,0.5);
+        }
+        /* Booking Section - CENTERED */
+        .booking {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 50px 20px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+        .booking-form {
+            background: white;
+            padding: 4rem;
+            border-radius: 25px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.15);
+            max-width: 600px;
+            width: 100%;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        .booking h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #2a5298;
+            margin-bottom: 2rem;
+        }
+        .form-group {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 1.2rem;
+            border: 2px solid #e9ecef;
+            border-radius: 15px;
+            font-size: 1rem;
+            background: #f8f9fa;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+        .form-group input:focus, 
+.form-group select:focus, 
+.form-group textarea:focus {
+    outline: none;
+    border-color: #2a5298;
+    background: white;
+    box-shadow: 0 0 20px rgba(42,82,152,0.1);
+    transform: translateY(-2px);
+}
+
+/* ADD THIS NEW RULE for select fix */
+.form-group select {
+    padding: 1.3rem 1.2rem 1.2rem 1.2rem; /* Extra top padding for label space */
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 1.5em;
+}
+
+        .form-group label {
+            position: absolute;
+            top: 1.2rem;
+            left: 1.2rem;
+            color: #666;
+            transition: all 0.3s ease;
+            pointer-events: none;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+        .form-group:focus-within label,
+        .form-group.has-value label {
+            transform: translateY(-30px) scale(0.9);
+            color: #2a5298;
+            font-weight: 600;
+        }
+        .doctor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .doctor-option {
+            padding: 1rem;
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        .doctor-option:hover, .doctor-option.selected {
+            border-color: #2a5298;
+            background: linear-gradient(135deg, #2a5298, #1e3c72);
+            color: white;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(42,82,152,0.3);
+        }
+        .time-slots {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-bottom: 2rem;
+        }
+        .time-slot {
+            padding: 0.8rem 1.5rem;
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 25px;
+            color: #333;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+        .time-slot:hover, .time-slot.selected {
+            background: #2a5298;
+            border-color: #2a5298;
+            color: white;
+            transform: scale(1.05);
+        }
+        .btn {
+            background: linear-gradient(135deg, #ffd700, #ffed4a);
+            color: #2a5298;
+            padding: 1.5rem 3rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            display: block;
+            margin: 0 auto;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            width: 100%;
+        }
+        .btn:hover {
+            transform: scale(1.05) translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255,215,0,0.4);
+        }
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: #ccc;
+            text-align: center;
+            padding: 2rem 0;
+        }
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.8rem; }
+            .hero-content p { font-size: 1.3rem; }
+            .booking-form { padding: 2.5rem 2rem; margin: 0 10px; }
+            .booking h2 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section with Back Button -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1><i class="fas fa-calendar-check"></i> Book Appointment</h1>
+            <p>Lakshmi Clinic - Tindivanam</p>
+            <p style="font-size: 1.4rem; opacity: 0.95; font-weight: 300;">Secure Online Booking | 10+ Years Trusted Care</p>
+            <a href="home.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i>
+                Back to Home
+            </a>
+        </div>
+    </section>
+
+    <!-- Centered Booking Form -->
+    <section class="booking">
+        <div class="container">
+            <h2>Book Your Appointment</h2>
+            <form class="booking-form" id="bookingForm">
+                <div class="form-group">
+                    <input type="text" id="patientName" required>
+                    <label>Full Name</label>
+                </div>
+                <div class="form-group">
+                    <input type="tel" id="phone" required>
+                    <label>Phone Number</label>
+                </div>
+                <!-- Email Field -->
+<div class="form-group">
+    <input type="email" id="email">
+    <label>Email Address</label>
+</div>
+
+<!-- Department Field (NOW SEPARATED) -->
+<div class="form-group">
+    <select id="department" required>
+        <option value="">Select Service</option>
+        <option value="general">General Medicine</option>
+        <option value="pediatrics">Pediatrics</option>
+        <option value="emergency">Emergency Care</option>
+    </select>
+    <label>Service Required</label>
+</div>
+
+
+                <div class="form-group">
+                    <div class="doctor-grid" id="doctorGrid">
+                        <div class="doctor-option selected" data-doctor="dr-hari">
+                            <strong>Dr. ARUN SESHADRI </strong><br><small>Chief Doctor</small>
+                        </div>
+                      
+                    </div>
+                </div>
+                <div class="form-group">
+                    <input type="date" id="appointmentDate" required>
+                </div>
+                <div class="form-group">
+                    <div class="time-slots" id="timeSlots"></div>
+                </div>
+                <div class="form-group">
+                    <textarea id="symptoms" rows="4" placeholder="Symptoms or reason for visit..."></textarea>
+                </div>
+                <button type="submit" class="btn">
+                    <i class="fas fa-lock"></i> Confirm & Book Appointment
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Lakshmi Clinic - Tindivanam | <strong>Our Care, Your Health</strong></p>
+        </div>
+    </footer>
+
+    <script>
+        // Set min date to today
+        document.getElementById('appointmentDate').min = new Date().toISOString().split('T')[0];
+
+        // Doctor Selection
+        document.querySelectorAll('.doctor-option').forEach(option => {
+            option.addEventListener('click', function() {
+                document.querySelectorAll('.doctor-option').forEach(opt => opt.classList.remove('selected'));
+                this.classList.add('selected');
+                generateTimeSlots();
+            });
+        });
+
+        // Generate Time Slots
+        function generateTimeSlots() {
+            const timeSlots = document.getElementById('timeSlots');
+            timeSlots.innerHTML = '';
+            const times = ['09:00 AM', '10:00 AM', '11:00 AM', '02:00 PM', '03:00 PM', '04:00 PM', '05:00 PM'];
+            times.forEach(time => {
+                const slot = document.createElement('div');
+                slot.className = 'time-slot';
+                slot.textContent = time;
+                slot.onclick = () => selectTimeSlot(slot, time);
+                timeSlots.appendChild(slot);
+            });
+        }
+
+        let selectedTime = '';
+        function selectTimeSlot(slot, time) {
+            document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('selected'));
+            slot.classList.add('selected');
+            selectedTime = time;
+        }
+
+        // Form submission with redirect
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('patientName').value;
+            const phone = document.getElementById('phone').value;
+            const doctor = document.querySelector('.doctor-option.selected strong').textContent;
+            const date = document.getElementById('appointmentDate').value;
+            const time = selectedTime;
+            const dept = document.getElementById('department').value;
+
+            if (!name || !phone || !doctor || !date || !time || !dept) {
+                alert('⚠️ Please fill all required fields.');
+                return;
+            }
+
+            const confirmation = `🎉 APPOINTMENT CONFIRMED!\n\n👤 Patient: ${name}\n👨‍⚕️ Doctor: ${doctor}\n📅 Date: ${date}\n🕒 Time: ${time}\n🏥 Service: ${document.getElementById('department').options[document.getElementById('department').selectedIndex].text}\n📞 Phone: ${phone}\n\n✅ Thank you for choosing Lakshmi Clinic!\n🔙 Redirecting to Home...`;
+
+            alert(confirmation);
+            
+            // Reset form and redirect after 2 seconds
+            this.reset();
+            document.querySelectorAll('.doctor-option, .time-slot').forEach(el => el.classList.remove('selected'));
+            selectedTime = '';
+            document.getElementById('timeSlots').innerHTML = '';
+            
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 2000);
+        });
+
+        // Update labels
+        document.querySelectorAll('.form-group input, .form-group select, .form-group textarea').forEach(input => {
+            input.addEventListener('input', function() {
+                if (this.value) {
+                    this.parentElement.classList.add('has-value');
+                }
+            });
+        });
+
+        // Initialize time slots
+        generateTimeSlots();
+    </script>
+</body>
+</html>
